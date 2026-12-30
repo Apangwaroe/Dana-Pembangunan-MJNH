@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buku Besar Dana Pembangunan — Masjid Jami' Nurul Huda</title>
+  <meta name="description" content="Sistem Buku Besar & Laporan Keuangan Dana Pembangunan Masjid Jami' Nurul Huda Kp. Waru 1 Desa Sukaharja, Kec. Sindang Jaya, Kab. Tangerang.">
+
+  <!-- Google Fonts: Plus Jakarta Sans + Amiri (Calligraphy) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- =================================================================
+       HERO HEADER — ISLAMIC ARCHITECTURAL SANCTUARY
+       ================================================================= -->
+  <header class="hero-wrapper no-print">
+    <div class="container hero-inner">
+
+      <!-- Top Utility Bar -->
+      <div class="hero-topbar">
+        <div class="date-chip" id="liveDateChip">
+          <span class="dot"></span>
+          <span id="liveDateText">Memuat tanggal...</span>
+        </div>
+
+        <div class="bismillah" aria-label="Bismillahirrahmanirrahim">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </div>
+
+        <div class="hero-utils">
+          <button type="button" class="icon-btn" id="btnToggleTheme" title="Ganti Tema Terang / Gelap" aria-label="Ganti Tema">
+            <span id="themeIcon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </span>
+            <span id="themeLabel">Mode Malam</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Brand & Actions -->
+      <div class="hero-main">
+        <div class="brand">
+          <div class="brand-emblem" id="brandEmblem">
+            <!-- Custom SVG Islamic Emblem (Dome + Crescent + Rub el Hizb Star) -->
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="goldGrad" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F7E59C"/>
+                  <stop offset="50%" stop-color="#D4AF37"/>
+                  <stop offset="100%" stop-color="#9E7616"/>
+                </linearGradient>
+              </defs>
+              <!-- 8-point geometric star frame -->
+              <rect x="18" y="18" width="44" height="44" rx="4" stroke="url(#goldGrad)" stroke-width="2" fill="rgba(212,175,55,0.08)"/>
+              <rect x="18" y="18" width="44" height="44" rx="4" transform="rotate(45 40 40)" stroke="url(#goldGrad)" stroke-width="2" fill="rgba(10,61,46,0.45)"/>
+              <!-- Crescent at top -->
+              <path d="M40 16.5C37.9 16.5 36.2 18.2 36.2 20.3C36.2 22.4 37.9 24.1 40 24.1C38.6 23.3 37.8 21.9 37.8 20.3C37.8 18.7 38.6 17.3 40 16.5Z" fill="url(#goldGrad)"/>
+              <circle cx="40" cy="20" r="1.2" fill="#F7E59C"/>
+              <!-- Stylized Mosque Dome -->
+              <path d="M40 25C36 30.5 26 33.5 26 43H54C54 33.5 44 30.5 40 25Z" fill="url(#goldGrad)"/>
+              <!-- Base & Arch Door -->
+              <rect x="23" y="44" width="34" height="12" rx="1.5" fill="#F9F2D4"/>
+              <path d="M34 56V49C34 45.7 36.7 44 40 44C43.3 44 46 45.7 46 49V56H34Z" fill="#083629"/>
+              <!-- Side Minarets -->
+              <rect x="19" y="34" width="3.5" height="22" rx="1" fill="url(#goldGrad)"/>
+              <path d="M18.5 34L20.75 28L23 34H18.5Z" fill="#F7E59C"/>
+              <rect x="57.5" y="34" width="3.5" height="22" rx="1" fill="url(#goldGrad)"/>
+              <path d="M57 34L59.25 28L61.5 34H57Z" fill="#F7E59C"/>
+              <!-- Ground line -->
+              <rect x="16" y="56" width="48" height="2.6" rx="1.3" fill="url(#goldGrad)"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-eyebrow" id="headerSubtitle">Buku Besar Laporan Keuangan Dana Pembangunan</div>
+            <h1 class="brand-title" id="headerMasjidName">Masjid Jami' Nurul Huda</h1>
+            <p class="brand-address">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:#e5c65c"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="headerAddress">Kp. Waru 1 Desa Sukaharja Kec. Sindang Jaya Kab. Tangerang - Banten 15560</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-gold" id="btnOpenAddModal">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Catat Transaksi
+          </button>
+          <button type="button" class="btn btn-outline-light" id="btnPrintHero">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Cetak Laporan
+          </button>
+        </div>
+      </div>
+
+      <!-- Geometric Filigree Divider -->
+      <div class="hero-divider" aria-hidden="true">
+        <span class="line"></span>
+        <span class="diamond"></span>
+        <span class="diamond" style="width:11px;height:11px;"></span>
+        <span class="diamond"></span>
+        <span class="line"></span>
+      </div>
+
+      <!-- Inspirational Islamic Quote Bar -->
+      <div class="quote-bar" id="quoteBar" role="region" aria-label="Ayat dan Hadits tentang Infaq Masjid">
+        <div class="quote-text">
+          <span id="quoteText">"Perumpamaan orang-orang yang menginfakkan hartanya di jalan Allah seperti sebutir biji yang menumbuhkan tujuh tangkai..."</span>
+          <span class="quote-source" id="quoteSource">QS. Al-Baqarah: 261</span>
+        </div>
+        <div class="quote-arabic" id="quoteArabic">مَثَلُ الَّذِينَ يُنْفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ</div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =================================================================
+       STICKY NAVIGATION TABS
+       ================================================================= -->
+  <nav class="nav-bar-wrap no-print" aria-label="Navigasi Utama">
+    <div class="container nav-bar">
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab active" data-tab="dashboard" role="tab" aria-selected="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          Ringkasan
+        </button>
+        <button type="button" class="nav-tab" data-tab="ledger" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/></svg>
+          Buku Besar
+          <span class="badge-count" id="navTxCount">136</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="analytics" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Donatur &amp; Analitik
+        </button>
+        <button type="button" class="nav-tab" data-tab="settings" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Laporan &amp; Data
+        </button>
+      </div>
+
+      <div class="nav-status">
+        <span class="nav-status-pill" id="navStatusPill">
+          <span style="width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;"></span>
+          Saldo Kas: <strong class="tabular" id="navBalanceText">Rp 61.605.000</strong>
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =================================================================
+       MAIN CONTENT
+       ================================================================= -->
+  <main class="container main-content no-print">
+
+    <!-- ======================= TAB 1: DASHBOARD ======================= -->
+    <section class="tab-panel active" id="tab-dashboard" role="tabpanel">
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <article class="kpi-card kpi-income">
+          <div class="kpi-top">
+            <span class="kpi-label">Total Pemasukan</span>
+            <div class="kpi-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+          </div>
+          <div class="kpi-value" id="kpiIncome">Rp 0</div>
+          <div class="kpi-meta" id="kpiIncomeMeta">0 transaksi masuk</div>
+          <div class="progress-mini"><span style="width: 100%"></span></div>
+        </article>
+
+        <article class="kpi-card kpi-expense">
+          <div class="kpi-top">
+            <span class="kpi-label">Total Pengeluaran</span>
+            <div class="kpi-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+            </div>
+          </div>
+          <div class="kpi-value" id="kpiExpense">Rp 0</div>
+          <div class="kpi-meta" id="kpiExpenseMeta">0% dari total pemasukan</div>
+          <div class="progress-mini"><span id="kpiExpenseBar" style="width: 0%"></span></div>
+        </article>
+
+        <article class="kpi-card kpi-balance">
+          <div class="kpi-top">
+            <span class="kpi-label">Saldo Akhir Kas</span>
+            <div class="kpi-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+            </div>
+          </div>
+          <div class="kpi-value" id="kpiBalance">Rp 0</div>
+          <div class="kpi-meta" id="kpiBalanceMeta">Tersedia untuk pembangunan</div>
+          <div class="progress-mini"><span id="kpiBalanceBar" style="width: 0%"></span></div>
+        </article>
+
+        <article class="kpi-card kpi-info">
+          <div class="kpi-top">
+            <span class="kpi-label">Aktivitas Buku Besar</span>
+            <div class="kpi-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+          </div>
+          <div class="kpi-value" id="kpiCount">0 Transaksi</div>
+          <div class="kpi-meta" id="kpiPeriodMeta">Feb 2025 – Des 2026</div>
+          <div class="kpi-meta" style="margin-top:6px;">
+            <span style="font-weight:700;color:var(--gold-600);" id="kpiWeeksBadge">74 Minggu Kolektif</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Main Chart Row -->
+      <div class="grid-2-1">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Arus Kas Bulanan Dana Pembangunan</h2>
+              <p class="card-desc">Perbandingan pemasukan, pengeluaran, dan pergerakan saldo kas</p>
+            </div>
+            <div class="segmented" id="cashflowToggle" role="group" aria-label="Mode Grafik">
+              <button type="button" class="active" data-mode="monthly">Bulanan</button>
+              <button type="button" data-mode="cumulative">Kumulatif</button>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="cashflowChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Sumber Pemasukan</h2>
+              <p class="card-desc">Proporsi kolektif mingguan, shodaqoh, &amp; donasi</p>
+            </div>
+          </div>
+          <div class="chart-box compact" style="height:185px;">
+            <canvas id="incomeDonutChart"></canvas>
+          </div>
+          <div class="breakdown-list" id="incomeBreakdownList" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <!-- Second Row: Weekly Trend + Realisasi Pengeluaran -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Tren Kolektif Mingguan</h2>
+              <p class="card-desc">Perkembangan penarikan dana rutin dari Minggu ke-1 s/d terbaru</p>
+            </div>
+          </div>
+          <div class="chart-box compact">
+            <canvas id="weeklyChart"></canvas>
+          </div>
+          <div class="mini-stats" id="weeklyMiniStats">
+            <div>
+              <div class="mini-stat-label">Rata-rata / Minggu</div>
+              <div class="mini-stat-val" id="statWeeklyAvg">Rp 0</div>
+            </div>
+            <div>
+              <div class="mini-stat-label">Tertinggi</div>
+              <div class="mini-stat-val" id="statWeeklyMax" style="color:var(--income);">Rp 0</div>
+            </div>
+            <div>
+              <div class="mini-stat-label">Terendah</div>
+              <div class="mini-stat-val" id="statWeeklyMin">Rp 0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Realisasi Pengeluaran</h2>
+              <p class="card-desc">Rekap penggunaan dana pembangunan per pos biaya</p>
+            </div>
+          </div>
+          <div class="breakdown-list" id="expenseBreakdownList" style="margin-top:8px;"></div>
+
+          <div class="mini-stats" style="grid-template-columns: repeat(2, 1fr); margin-top:20px;">
+            <div>
+              <div class="mini-stat-label">Persentase Terserap</div>
+              <div class="mini-stat-val" id="statSpentPct" style="color:var(--expense);">0%</div>
+            </div>
+            <div>
+              <div class="mini-stat-label">Persentase Sisa Kas</div>
+              <div class="mini-stat-val" id="statRemainPct" style="color:var(--income);">0%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Transactions + Quick Audit Summary -->
+      <div class="grid-2-1">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Transaksi Terakhir Tercatat</h2>
+              <p class="card-desc">6 mutasi paling akhir dalam buku besar</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btnGoToLedger">Lihat Semua →</button>
+          </div>
+          <div class="recent-list" id="recentTransactionsList"></div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(160deg, var(--gold-50) 0%, var(--bg-surface) 60%);">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Rekap Cepat Per Tahun</h2>
+              <p class="card-desc">Perbandingan arus kas tahunan</p>
+            </div>
+          </div>
+          <div id="yearlySummaryList" class="breakdown-list"></div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--border-color);font-size:0.79rem;color:var(--text-secondary);">
+            <strong style="color:var(--gold-700);">Transparansi Amanah:</strong>
+            Seluruh angka diverifikasi sesuai catatan sheet <code>PP-MJNH</code> dan dihitung otomatis secara real-time.
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================= TAB 2: LEDGER TABLE ======================= -->
+    <section class="tab-panel" id="tab-ledger" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><span class="accent-ornament"></span>Buku Besar Mutasi Keuangan</h2>
+          <p class="section-subtitle">Catatan lengkap pemasukan, pengeluaran, dan saldo berjalan (running balance)</p>
+        </div>
+        <div class="chip-group">
+          <button type="button" class="btn btn-outline btn-sm" id="btnShowAudit">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Catatan Audit (<span id="auditCountBtn">0</span>)
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnExportCsvQuick">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+          <button type="button" class="btn btn-emerald btn-sm" id="btnAddFromLedger">+ Tambah Baris</button>
+        </div>
+      </div>
+
+      <!-- Subtle Audit Banner -->
+      <div class="info-banner hidden" id="auditInlineBanner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div>
+          <strong>Catatan Format Tanggal Excel Asli</strong>
+          Terdapat <span id="auditBannerCount">5</span> baris dengan salah ketik format/tahun tanggal di file Excel asli (misalnya <code>03/082025</code>, <code>29/112026</code>). Nilai uang tetap 100% asli — arahkan kursor pada ikon tanda seru <span class="date-audit-badge" style="margin:0 2px;">!</span> untuk melihat teks tanggal aslinya.
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- Toolbar Filters -->
+        <div class="toolbar">
+          <div>
+            <label class="field-label" for="searchInput">Cari Transaksi</label>
+            <div class="search-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="input" id="searchInput" placeholder="Nama donatur, keterangan, nominal...">
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="filterType">Jenis</label>
+            <select class="select" id="filterType">
+              <option value="all">Semua Mutasi</option>
+              <option value="income">Pemasukan Saja</option>
+              <option value="expense">Pengeluaran Saja</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="filterCategory">Kategori</label>
+            <select class="select" id="filterCategory">
+              <option value="all">Semua Kategori</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="filterPeriod">Tahun / Bulan</label>
+            <select class="select" id="filterPeriod">
+              <option value="all">Semua Periode</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="sortBy">Urutan</label>
+            <select class="select" id="sortBy">
+              <option value="id_asc">No. Asli (1 → Akhir)</option>
+              <option value="id_desc">Terbaru Dicatat</option>
+              <option value="date_asc">Tanggal Terlama</option>
+              <option value="date_desc">Tanggal Terbaru</option>
+              <option value="amount_desc">Nominal Terbesar</option>
+            </select>
+          </div>
+
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnResetFilters" style="height:39px;">Reset</button>
+          </div>
+        </div>
+
+        <!-- Summary Chips & Density Toggle -->
+        <div class="toolbar-meta">
+          <div class="chip-group" id="ledgerFilterSummary">
+            <span>Menampilkan <strong id="showingCount">0</strong> baris</span>
+            <span class="filter-summary-pill in">Masuk: <span id="filteredIncome">Rp 0</span></span>
+            <span class="filter-summary-pill out">Keluar: <span id="filteredExpense">Rp 0</span></span>
+            <span class="filter-summary-pill bal">Selisih: <span id="filteredNet">Rp 0</span></span>
+          </div>
+
+          <div class="chip-group">
+            <div class="segmented" id="densityToggle">
+              <button type="button" class="active" data-density="normal">Nyaman</button>
+              <button type="button" data-density="compact">Ringkas</button>
+            </div>
+            <select class="select" id="pageSizeSelect" style="width:auto;padding:5px 10px;font-size:0.78rem;">
+              <option value="25">25 / hal</option>
+              <option value="50">50 / hal</option>
+              <option value="all">Tampilkan Semua</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Classic Double-Header Islamic Ledger Table -->
+        <div class="table-wrap">
+          <table class="ledger-table" id="ledgerTable">
+            <thead>
+              <tr>
+                <th rowspan="2" class="text-center">No.</th>
+                <th rowspan="2">Tanggal</th>
+                <th rowspan="2">Keterangan</th>
+                <th rowspan="2">Kategori</th>
+                <th colspan="2" class="text-center">Jumlah (Rp)</th>
+                <th rowspan="2" class="text-right col-balance">Total Saldo</th>
+                <th rowspan="2" class="text-center no-print">Aksi</th>
+              </tr>
+              <tr class="sub-header">
+                <th class="text-right col-income">Pemasukan</th>
+                <th class="text-right col-expense">Pengeluaran</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerTableBody"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4" id="ledgerFooterLabel">SUB TOTAL (SELURUH BUKU BESAR)</td>
+                <td class="num-cell" id="ledgerFooterIncome">Rp 0</td>
+                <td class="num-cell" id="ledgerFooterExpense">Rp 0</td>
+                <td class="num-cell" id="ledgerFooterBalance">Rp 0</td>
+                <td class="no-print"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="paginationBar">
+          <span id="paginationInfo">Halaman 1 dari 1</span>
+          <div class="page-buttons" id="pageButtons"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= TAB 3: DONORS & ANALYTICS ======================= -->
+    <section class="tab-panel" id="tab-analytics" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><span class="accent-ornament"></span>Analitik Donatur, Mingguan &amp; Pos Biaya</h2>
+          <p class="section-subtitle">Apresiasi donatur, rekap shodaqoh, serta transparansi detail pos pengeluaran</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Top Donatur Leaderboard -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Daftar Donatur &amp; Shodaqoh</h2>
+              <p class="card-desc">Akumulasi sumbangan di luar kolektif mingguan (diurutkan terbesar)</p>
+            </div>
+          </div>
+          <div class="search-wrap" style="margin-bottom:12px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="input" id="donorSearchInput" placeholder="Cari nama donatur...">
+          </div>
+          <div class="leaderboard-list" id="donorLeaderboard"></div>
+        </div>
+
+        <!-- Expense Detail Groups -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Rincian Pos Pengeluaran</h2>
+              <p class="card-desc">Pengelompokan pembayaran tanah, bangunan, operasional &amp; pajak</p>
+            </div>
+          </div>
+          <div class="chart-box compact" style="height:220px;">
+            <canvas id="expenseDonutChart"></canvas>
+          </div>
+          <div class="breakdown-list" id="expenseGroupDetailList" style="margin-top:16px;"></div>
+        </div>
+      </div>
+
+      <!-- Weekly Collection Full Recap Table -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Rekap Kolektif Mingguan Lengkap</h2>
+            <p class="card-desc">Seluruh pendapatan penarikan mingguan dari Minggu ke-1 hingga terakhir</p>
+          </div>
+          <div style="min-width:220px;">
+            <input type="text" class="input" id="weeklySearchInput" placeholder="Cari minggu ke-...">
+          </div>
+        </div>
+        <div class="weekly-summary-table-wrap">
+          <table class="ledger-table" style="min-width:600px;">
+            <thead>
+              <tr>
+                <th class="text-center">Minggu Ke-</th>
+                <th>Tanggal</th>
+                <th>Keterangan</th>
+                <th class="text-right col-income">Nominal</th>
+                <th class="text-right">Status vs Rata-rata</th>
+              </tr>
+            </thead>
+            <tbody id="weeklyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= TAB 4: REPORT & DATA SETTINGS ======================= -->
+    <section class="tab-panel" id="tab-settings" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><span class="accent-ornament"></span>Cetak Laporan Resmi &amp; Kelola Data</h2>
+          <p class="section-subtitle">Export PDF siap tanda tangan, backup JSON/CSV, kustomisasi identitas &amp; logo masjid</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <!-- Print & Export -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Cetak &amp; Export Laporan</h2>
+              <p class="card-desc">Siapkan dokumen pertanggungjawaban keuangan untuk jamaah &amp; DKM</p>
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <label class="field-label" for="printPeriodSelect">Pilih Periode Cetak Laporan</label>
+            <select class="select" id="printPeriodSelect">
+              <option value="all">Seluruh Periode (Lengkap)</option>
+            </select>
+          </div>
+
+          <div class="action-tile">
+            <div>
+              <h4>Cetak / Simpan PDF Laporan Resmi</h4>
+              <p>Dilengkapi Kop Surat Masjid, Ringkasan Kas, Tabel Mutasi, &amp; Kolom Tanda Tangan</p>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" id="btnPrintReport">Cetak PDF</button>
+          </div>
+
+          <div class="action-tile">
+            <div>
+              <h4>Export ke CSV (Microsoft Excel)</h4>
+              <p>Format UTF-8 siap buka langsung di Excel dengan kolom Pemasukan, Pengeluaran &amp; Saldo</p>
+            </div>
+            <button type="button" class="btn btn-emerald btn-sm" id="btnExportCsv">Download CSV</button>
+          </div>
+
+          <div class="action-tile">
+            <div>
+              <h4>Backup Data (JSON)</h4>
+              <p>Simpan salinan lengkap seluruh transaksi &amp; pengaturan masjid ke komputer Anda</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btnExportJson">Backup JSON</button>
+          </div>
+
+          <div class="action-tile">
+            <div>
+              <h4>Restore / Import Data (JSON)</h4>
+              <p>Pulihkan data dari file backup JSON sebelumnya</p>
+            </div>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+              Pilih File
+              <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;">
+            </label>
+          </div>
+
+          <div class="action-tile" style="border-color:var(--expense-border);background:var(--expense-bg);">
+            <div>
+              <h4 style="color:var(--expense);">Reset ke Data Asli Excel (PP-MJNH)</h4>
+              <p>Mengembalikan 136 transaksi persis seperti file Excel yang Anda upload</p>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" id="btnResetData">Reset Asli</button>
+          </div>
+        </div>
+
+        <!-- Identity & Signatures -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Identitas, Logo &amp; Penanda Tangan</h2>
+              <p class="card-desc">Digunakan pada tampilan header &amp; kop surat laporan cetak</p>
+            </div>
+          </div>
+
+          <form id="settingsForm" class="form-grid">
+            <div class="form-full">
+              <label class="field-label">Logo Masjid (Opsional)</label>
+              <div class="logo-preview-box">
+                <div class="logo-preview-thumb" id="settingsLogoPreview">
+                  <span style="color:#e5c65c;font-size:0.75rem;font-weight:700;">SVG</span>
+                </div>
+                <div style="flex:1;">
+                  <div style="font-size:0.83rem;font-weight:600;margin-bottom:4px;">Ganti dengan Logo Resmi Masjid</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                      Upload Logo
+                      <input type="file" id="logoUploadInput" accept="image/*" style="display:none;">
+                    </label>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnClearLogo">Pakai Emblem Default</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-full">
+              <label class="field-label" for="metaMasjidName">Nama Masjid</label>
+              <input type="text" class="input" id="metaMasjidName" required>
+            </div>
+
+            <div class="form-full">
+              <label class="field-label" for="metaSubtitle">Judul Laporan</label>
+              <input type="text" class="input" id="metaSubtitle" required>
+            </div>
+
+            <div class="form-full">
+              <label class="field-label" for="metaAddress">Alamat Lengkap</label>
+              <textarea class="textarea" id="metaAddress" rows="2" required></textarea>
+            </div>
+
+            <div>
+              <label class="field-label" for="metaKetua">Nama Ketua Panitia</label>
+              <input type="text" class="input" id="metaKetua" placeholder="Nama Ketua">
+            </div>
+
+            <div>
+              <label class="field-label" for="metaSekretaris">Nama Sekretaris</label>
+              <input type="text" class="input" id="metaSekretaris" placeholder="Nama Sekretaris">
+            </div>
+
+            <div class="form-full">
+              <label class="field-label" for="metaBendahara">Nama Bendahara</label>
+              <input type="text" class="input" id="metaBendahara" placeholder="Nama Bendahara">
+            </div>
+
+            <div class="form-full" style="display:flex;justify-content:flex-end;">
+              <button type="submit" class="btn btn-emerald">Simpan Pengaturan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================
+       FOOTER
+       ================================================================= -->
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-arabic">جَزَاكُمُ اللَّهُ خَيْرًا كَثِيرًا</div>
+      <div>
+        <strong id="footerMasjidName">Masjid Jami' Nurul Huda</strong> · Buku Besar Dana Pembangunan
+      </div>
+      <div style="margin-top:4px;font-size:0.76rem;">
+        Data tersimpan aman secara lokal di browser Anda (<code>localStorage</code>) · Gunakan fitur Backup JSON secara berkala.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       MODAL: ADD / EDIT TRANSACTION
+       ================================================================= -->
+  <div class="modal-backdrop hidden no-print" id="txModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="txModalTitle">Catat Transaksi Baru</h3>
+        <button type="button" class="modal-close" id="btnCloseTxModal" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="txForm">
+        <div class="modal-body">
+          <input type="hidden" id="txEditId">
+
+          <div class="type-toggle" role="radiogroup" aria-label="Jenis Transaksi">
+            <button type="button" class="type-option active-income" id="typeBtnIncome" data-type="income">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+              Pemasukan
+            </button>
+            <button type="button" class="type-option" id="typeBtnExpense" data-type="expense">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/></svg>
+              Pengeluaran
+            </button>
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="txDate">Tanggal</label>
+              <input type="date" class="input" id="txDate" required>
+            </div>
+
+            <div>
+              <label class="field-label" for="txCategory">Kategori</label>
+              <select class="select" id="txCategory" required></select>
+            </div>
+
+            <div class="form-full">
+              <label class="field-label" for="txDesc">Keterangan / Nama Donatur</label>
+              <input type="text" class="input" id="txDesc" placeholder="Contoh: Shodaqoh Hamba Allah / Pendapatan Minggu Ke-75" required>
+            </div>
+
+            <div class="form-full">
+              <label class="field-label" for="txAmount">Nominal (Rupiah)</label>
+              <input type="number" class="input tabular" id="txAmount" min="1" step="500" placeholder="Contoh: 1000000" required style="font-size:1.05rem;font-weight:700;">
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;" id="txAmountPreview">Rp 0</div>
+            </div>
+
+            <div class="form-full hidden" id="txWeekGroup">
+              <label class="field-label" for="txWeek">Nomor Minggu (Opsional)</label>
+              <input type="number" class="input" id="txWeek" min="1" placeholder="Otomatis terdeteksi jika dikosongkan">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCancelTxModal">Batal</button>
+          <button type="submit" class="btn btn-gold" id="btnSaveTx">Simpan Transaksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL: AUDIT DATA ASLI EXCEL
+       ================================================================= -->
+  <div class="modal-backdrop hidden no-print" id="auditModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="auditModalTitle">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h3 class="modal-title" id="auditModalTitle">Catatan Audit Data Excel (PP-MJNH)</h3>
+        <button type="button" class="modal-close" id="btnCloseAuditModal" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.86rem;color:var(--text-secondary);margin-top:0;">
+          Seluruh nominal uang pada aplikasi ini <strong>100% identik</strong> dengan file Excel asli (Total Pemasukan <strong>Rp 289.705.000</strong>, Pengeluaran <strong>Rp 228.100.000</strong>, Saldo Akhir <strong>Rp 61.605.000</strong>).
+          Berikut daftar baris yang format/tahun tanggalnya dinormalisasi agar grafik bulanan tetap rapi:
+        </p>
+        <div class="table-wrap">
+          <table class="ledger-table" style="min-width:100%;">
+            <thead>
+              <tr>
+                <th class="text-center">No.</th>
+                <th>Tgl Asli Excel</th>
+                <th>Normalisasi</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="auditModalBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-emerald" id="btnOkAuditModal">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       PRINT-ONLY OFFICIAL REPORT LAYOUT
+       ================================================================= -->
+  <section class="print-only" id="printReportArea">
+    <div class="print-kop">
+      <div class="print-kop-logo" id="printKopLogo"></div>
+      <div class="print-kop-text">
+        <h1 id="printTitle">BUKU BESAR LAPORAN KEUANGAN DANA PEMBANGUNAN</h1>
+        <h2 id="printMasjidName">MASJID JAMI' NURUL HUDA</h2>
+        <p id="printAddress">Kp. Waru 1 Desa Sukaharja Kec. Sindang Jaya Kab. Tangerang - Banten 15560</p>
+        <p id="printPeriodLabel" style="font-weight:bold;margin-top:4px;">Periode: Seluruh Data</p>
+      </div>
+    </div>
+
+    <div class="print-summary-strip">
+      <div class="print-summary-box">
+        <span>Total Pemasukan</span>
+        <strong id="printTotalIncome">Rp 0</strong>
+      </div>
+      <div class="print-summary-box">
+        <span>Total Pengeluaran</span>
+        <strong id="printTotalExpense">Rp 0</strong>
+      </div>
+      <div class="print-summary-box">
+        <span>Saldo Akhir</span>
+        <strong id="printTotalBalance">Rp 0</strong>
+      </div>
+    </div>
+
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th style="width:34px;">No.</th>
+          <th style="width:78px;">Tanggal</th>
+          <th>Keterangan</th>
+          <th style="width:94px;">Pemasukan</th>
+          <th style="width:94px;">Pengeluaran</th>
+          <th style="width:98px;">Total Saldo</th>
+        </tr>
+      </thead>
+      <tbody id="printTableBody"></tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3" style="text-align:center;">SUB TOTAL</td>
+          <td style="text-align:right;" id="printFootIncome">0</td>
+          <td style="text-align:right;" id="printFootExpense">0</td>
+          <td style="text-align:right;" id="printFootBalance">0</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="print-signatures">
+      <div>
+        <div>Mengetahui,</div>
+        <div><strong>Ketua Panitia</strong></div>
+        <div class="print-sig-space"></div>
+        <div style="font-weight:bold;text-decoration:underline;" id="printSigKetua">______________________</div>
+      </div>
+      <div>
+        <div>Diperiksa oleh,</div>
+        <div><strong>Sekretaris</strong></div>
+        <div class="print-sig-space"></div>
+        <div style="font-weight:bold;text-decoration:underline;" id="printSigSekretaris">______________________</div>
+      </div>
+      <div>
+        <div id="printDateLine">Tangerang, -</div>
+        <div><strong>Bendahara</strong></div>
+        <div class="print-sig-space"></div>
+        <div style="font-weight:bold;text-decoration:underline;" id="printSigBendahara">______________________</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Container -->
+  <div class="toast-container no-print" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
